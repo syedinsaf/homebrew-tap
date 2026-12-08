@@ -1,7 +1,6 @@
 class Otaripper < Formula
-  desc "Ultra-fast partition extractor for Android OTA files (Local & HTTP URL Streaming)"
+  desc "Fast partition extractor for Android OTA files (Local & HTTP streaming)"
   homepage "https://github.com/syedinsaf/otaripper"
-  version "3.7.0"
   license "Apache-2.0"
 
   on_macos do
