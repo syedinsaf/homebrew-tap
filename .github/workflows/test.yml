@@ -1,0 +1,32 @@
+name: Test Formula
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-formula:
+    name: Brew Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install, test, and audit formula
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
+        run: |
+          if ! command -v brew >/dev/null 2>&1; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          brew tap syedinsaf/tap "file://${GITHUB_WORKSPACE}"
+          brew install syedinsaf/tap/otaripper
+          brew test syedinsaf/tap/otaripper
+          brew audit syedinsaf/tap/otaripper
+          otaripper --version
